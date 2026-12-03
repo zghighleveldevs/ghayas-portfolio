@@ -2396,3 +2396,22 @@ body.svm-open { overflow: hidden; }
 .cf-slide:not(.on) .cf-cap { opacity: 0; }
 .cf-slide { transition: transform .8s cubic-bezier(.2,.8,.2,1), opacity .6s, filter .6s; }
 .cf-frame::after { content: ""; position: absolute; inset: 0; background: #0B0B10; opacity: var(--dim, 0); transition: opacity .6s; pointer-events: none; }
+
+/* Social links */
+.ftr-follow { margin: 1.1rem 0 .55rem; font: 800 .72rem var(--head); text-transform: uppercase; letter-spacing: .12em; opacity: .9; }
+.ftr-social { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ftr-social a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff; transition: background-color .25s, color .25s, transform .25s var(--ease); }
+.ftr-social a:hover { background: #fff; color: var(--red); transform: translateY(-2px); }
+.ftr-social svg { width: 18px; height: 18px; fill: currentColor; }
+.ftr-socialbar { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-bottom: 1.1rem; margin-bottom: 1.1rem; border-bottom: 1px solid rgba(255,255,255,.25); }
+.ftr-socialbar .ftr-follow { margin: 0; }
+.ct-follow { margin-top: 1.4rem; width: 100%; }
+.ct-follow p { font: 700 .78rem var(--head); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: .6rem; }
+.ct-socs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .6rem; }
+.ct-soc { display: flex; align-items: center; gap: .65rem; padding: .65rem .8rem; border-radius: 14px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font: 700 .88rem var(--head); line-height: 1.25; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+.ct-soc:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 16px 30px -22px var(--c); }
+.ct-soc small { display: block; font: 600 .7rem var(--body); color: var(--muted); }
+.ct-soc-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--c); }
+.ct-soc-ic svg { width: 17px; height: 17px; fill: #fff; }
+@media (max-width: 380px) { .ct-socs { grid-template-columns: 1fr; } }
+.ftr-socialbar + .ftr-bottom { margin-top: 0; border-top: 0; padding-top: 0; }
