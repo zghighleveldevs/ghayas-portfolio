@@ -2443,3 +2443,17 @@ body.svm-open { overflow: hidden; }
   .tmq-track[aria-hidden="true"] { display: none; }
 }
 .tmq-ic svg { width: 20px; height: 20px; }
+
+/* Insights page */
+.ins-hero{padding-top:calc(var(--hdr) + 3rem);padding-bottom:1.5rem}
+.ins-list{display:grid;gap:clamp(2.5rem,5vw,4.5rem)}
+.ins-item{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.ins-rev .ins-fig{order:2}
+.ins-fig{margin:0}
+.ins-fig img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(20,10,10,.45)}
+.ins-fig figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ins-meta{font:700 .8rem var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem}
+.ins-copy p{color:var(--ink-2);margin-bottom:1rem}
+.ins-copy .h2{margin-bottom:1rem}
+.ins-copy .btn{margin-top:.5rem}
+@media (max-width:860px){.ins-item{grid-template-columns:1fr}.ins-rev .ins-fig{order:0}}
