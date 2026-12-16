@@ -14,7 +14,7 @@ OLD_D = re.search(r'<meta name="description" content="([^"]+)">', HEAD).group(1)
 OLD_IMG = re.search(r'<meta property="og:image" content="([^"]+)">', HEAD).group(1)
 OLD_ALT = re.search(r'<meta property="og:image:alt" content="([^"]+)">', HEAD).group(1)
 ARROW = '<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-CAL = 'https://calendly.com/zghighleveldevs/30min'
+CAL = 'https://api.leadconnectorhq.com/widget/booking/Km0nlAk8Qe2W4bS4EdKs'
 e = lambda s: html.escape(s, quote=True)
 
 def head(title, desc, url, img, alt, w, h, ld, ogtype='website'):

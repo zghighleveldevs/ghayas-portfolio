@@ -1,4 +1,4 @@
-/* Contact page: form (FormSubmit → Gmail → thank-you page), copy email, lazy Calendly, steps, FAQ */
+/* Contact page: form (FormSubmit → Gmail → thank-you page), copy email, lazy booking calendar, steps, FAQ */
 (function () {
   const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const ENDPOINT = "https://formsubmit.co/ajax/zghighleveldevs@gmail.com", EMAIL = "zghighleveldevs@gmail.com";
@@ -65,24 +65,15 @@
   const cn = $("#cn");
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cn.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(cn);
 
-  // Calendly loads when the booking section gets close
+  // Booking calendar loads when the booking section gets close
   const frame = $("#ctFrame"), loading = $("#ctLoading");
   const load = () => {
     if (frame.src) return;
-    const u = new URL("https://calendly.com/zghighleveldevs/30min");
-    u.searchParams.set("embed_domain", location.hostname || "localhost"); u.searchParams.set("embed_type", "Inline");
-    u.searchParams.set("hide_gdpr_banner", "1"); u.searchParams.set("hide_event_type_details", "1"); u.searchParams.set("primary_color", "e5281e");
     frame.addEventListener("load", () => { loading.hidden = true; });
-    frame.src = u.toString();
+    frame.src = "https://api.leadconnectorhq.com/widget/booking/Km0nlAk8Qe2W4bS4EdKs";
+    const s = document.createElement("script"); s.src = "https://link.msgsndr.com/js/form_embed.js"; document.body.appendChild(s);
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: "600px 0px" }).observe($("#book"));
-  addEventListener("message", e => {
-    let host = ""; try { host = new URL(e.origin).hostname; } catch {}
-    if (!/calendly\.com$/.test(host)) return;
-    const ev = e.data && e.data.event;
-    if (ev === "calendly.page_height" && e.data.payload && e.data.payload.height) { const h = parseInt(e.data.payload.height, 10); if (h > 400) frame.style.height = Math.min(h, 1100) + "px"; }
-    if (ev === "calendly.event_scheduled" && !document.querySelector("dialog[open]")) setTimeout(() => { location.href = "/booked/"; }, 800);
-  });
 
   // FAQ: one open at a time
   const qs = $$(".wq"); qs.forEach(d => d.addEventListener("toggle", () => { if (d.open) qs.forEach(o => { if (o !== d) o.open = false; }); }));
