@@ -2484,3 +2484,51 @@ body.svm-open { overflow: hidden; }
 .ins-rel img{width:100%;height:auto;display:block}.ins-rel b{display:block;padding:14px 16px;font:800 1.05rem/1.3 var(--head)}
 @media (max-width:640px){.ins-rels{grid-template-columns:1fr}}
 .ins-body ul{list-style:disc}.ins-body ol{list-style:decimal}.ins-body li::marker{color:var(--red)}
+
+/* ===== Mobile compact: swipeable card rows instead of long stacks ===== */
+@media (max-width: 639px) {
+  .sec { padding: 3rem 0; }
+  .pb-grid, .svc-grid, .skills, .stages, .why, .hm-crs, .mini-grid {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%;
+    gap: .85rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin-inline: calc(var(--gut) * -1); padding: .25rem var(--gut) .75rem; scroll-padding-inline: var(--gut);
+    align-items: stretch;
+  }
+  .pb-grid::-webkit-scrollbar, .svc-grid::-webkit-scrollbar, .skills::-webkit-scrollbar, .stages::-webkit-scrollbar,
+  .why::-webkit-scrollbar, .hm-crs::-webkit-scrollbar, .mini-grid::-webkit-scrollbar { display: none; }
+  .pb-grid > *, .svc-grid > *, .skills > *, .stages > *, .why > *, .hm-crs > *, .mini-grid > * { scroll-snap-align: start; min-width: 0; }
+  .mini-grid, .skills { grid-auto-columns: 70%; }
+  /* cards off to the side never scroll into view vertically, so show them without the reveal animation */
+  .js .pb-grid > .rv, .js .svc-grid > .rv, .js .skills > .rv, .js .stages > .rv, .js .why > .rv, .js .hm-crs > .rv, .js .mini-grid > .rv { opacity: 1; transform: none; }
+  .stages::before, .stages::after { display: none; }
+  .swipe-hint { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .35rem; font: 600 .72rem var(--body, Inter, sans-serif); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #8a8592); }
+  .dark .swipe-hint, .dark-panel .swipe-hint { color: var(--d-muted, #a39fab); }
+}
+@media (min-width: 640px) { .swipe-hint { display: none; } }
+
+@media (max-width: 639px) {
+  /* experience cards and the two "ways" also swipe */
+  .exp, .ways { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%; gap: .85rem;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gut) * -1);
+    padding: .25rem var(--gut) .75rem; scroll-padding-inline: var(--gut); align-items: stretch; }
+  .exp::-webkit-scrollbar, .ways::-webkit-scrollbar { display: none; }
+  .exp > *, .ways > * { scroll-snap-align: start; min-width: 0; }
+  .ways > .or { display: none; }
+  .js .exp > .rv, .js .ways > .rv { opacity: 1; transform: none; }
+  /* repeated mid-page call-to-action blocks: keep the main ones (header, contact) only */
+  #about .hcta, #experience .hcta, #reviews .hcta { display: none; }
+  /* trim long card copy */
+  .hm-cr-body > p:not([class]) + p:not([class]) { display: none; }
+  .reel-text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 639px) {
+  .sv-grid, .pc-grid, .rcs-list-wrap { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 86%;
+    gap: .85rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gut) * -1);
+    padding: .25rem var(--gut) .75rem; scroll-padding-inline: var(--gut); align-items: start; }
+  .sv-grid::-webkit-scrollbar, .pc-grid::-webkit-scrollbar, .rcs-list-wrap::-webkit-scrollbar { display: none; }
+  .sv-grid > *, .pc-grid > *, .rcs-list-wrap > * { scroll-snap-align: start; min-width: 0; }
+  .js .sv-grid > .rv, .js .pc-grid > .rv, .js .rcs-list-wrap > .rv { opacity: 1; transform: none; }
+  .skgrid { gap: .5rem; } .skgrid .skc { padding: .75rem 1rem; }
+  #all .hcta, #work .hcta, #videos .hcta, #all-skills .hcta { display: none; }
+}
